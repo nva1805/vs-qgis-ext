@@ -1,0 +1,22 @@
+{
+  "displayName": "QGIS cho VS Code",
+  "description": "Mở, tạo và chỉnh sửa project QGIS (.qgz, .qgs) ngay trong VS Code bằng chính lõi QGIS trên máy.",
+  "editor": "Bản đồ QGIS",
+  "trust": "Mở project QGIS sẽ chạy QGIS và đọc các nguồn dữ liệu khai báo trong file.",
+  "newProject": "Tạo project mới…",
+  "openInQgis": "Mở bằng phần mềm QGIS",
+  "chooseQgis": "Chọn thư mục cài QGIS…",
+  "restart": "Khởi động lại lõi QGIS",
+  "showLog": "Xem nhật ký",
+  "qgisPath": "Bản QGIS muốn dùng khi máy có nhiều bản, ví dụ `C:\\Program Files\\QGIS 3.44.16`. Để trống để tự chọn.",
+  "renderThreads": "Số luồng vẽ bản đồ. 0 = tự chọn (tối đa 4).",
+  "renderCacheMB": "Bộ nhớ đệm ảnh theo lớp cho mỗi project (MB). Giảm để tiết kiệm RAM, tăng để sửa mượt hơn khi có nhiều lớp.",
+  "language": "Ngôn ngữ của giao diện bản đồ. (Tên lệnh và phần cài đặt này theo ngôn ngữ hiển thị của VS Code.)",
+  "selectVersion": "Chọn phiên bản QGIS…",
+  "engine": "Lõi dùng để vẽ bản đồ.",
+  "engine.auto": "Dùng QGIS trên máy. Chỉ dùng chế độ nhẹ khi máy không có dấu vết QGIS nào.",
+  "engine.qgis": "Luôn dùng QGIS trên máy.",
+  "engine.light": "Luôn dùng chế độ nhẹ có sẵn: chỉ xem, không cần QGIS.",
+  "editorData": "Bản đồ QGIS (file dữ liệu)",
+  "openData": "Mở trên bản đồ QGIS"
+}

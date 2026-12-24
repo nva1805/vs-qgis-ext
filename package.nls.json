@@ -1,0 +1,22 @@
+{
+  "displayName": "QGIS for VS Code",
+  "description": "Open, create and edit QGIS projects (.qgz, .qgs) inside VS Code, powered by the QGIS installed on your computer.",
+  "editor": "QGIS Map",
+  "trust": "Opening a QGIS project runs QGIS and reads the data sources declared in the file.",
+  "newProject": "Create New Project…",
+  "openInQgis": "Open in QGIS Application",
+  "chooseQgis": "Choose QGIS Install Folder…",
+  "restart": "Restart QGIS Engine",
+  "showLog": "Show Log",
+  "qgisPath": "Which QGIS to use when several are installed, for example `C:\\Program Files\\QGIS 3.44.16`. Leave empty to choose automatically.",
+  "renderThreads": "Number of map drawing threads. 0 = automatic (at most 4).",
+  "renderCacheMB": "Per-layer image cache for each project (MB). Lower it to save RAM, raise it for smoother editing with many layers.",
+  "language": "Language of the map interface. (Command names and these settings follow the VS Code display language.)",
+  "selectVersion": "Choose QGIS Version…",
+  "engine": "What draws the maps.",
+  "engine.auto": "Use the installed QGIS. Light mode is used only when there is no sign of QGIS on this computer.",
+  "engine.qgis": "Always use the installed QGIS.",
+  "engine.light": "Always use the built-in light mode: view only, does not need QGIS.",
+  "editorData": "QGIS Map (data file)",
+  "openData": "Open on QGIS Map"
+}

@@ -1,0 +1,335 @@
+{
+  "name": "vs-qgis-ext",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "open-anhnv",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nva1805/vs-qgis-ext.git"
+  },
+  "homepage": "https://github.com/nva1805/vs-qgis-ext#readme",
+  "bugs": {
+    "url": "https://github.com/nva1805/vs-qgis-ext/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Visualization",
+    "Data Science",
+    "Other"
+  ],
+  "keywords": [
+    "qgis",
+    "gis",
+    "qgz",
+    "shapefile",
+    "geopackage"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%trust%"
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "vsQgis.project",
+        "displayName": "%editor%",
+        "selector": [
+          {
+            "filenamePattern": "*.qgz"
+          },
+          {
+            "filenamePattern": "*.qgs"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "vsQgis.data",
+        "displayName": "%editorData%",
+        "selector": [
+          {
+            "filenamePattern": "*.shp"
+          },
+          {
+            "filenamePattern": "*.gpkg"
+          },
+          {
+            "filenamePattern": "*.fgb"
+          },
+          {
+            "filenamePattern": "*.tab"
+          },
+          {
+            "filenamePattern": "*.mif"
+          },
+          {
+            "filenamePattern": "*.tif"
+          },
+          {
+            "filenamePattern": "*.tiff"
+          },
+          {
+            "filenamePattern": "*.ecw"
+          },
+          {
+            "filenamePattern": "*.jp2"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "vsQgis.data.text",
+        "displayName": "%editorData%",
+        "selector": [
+          {
+            "filenamePattern": "*.geojson"
+          },
+          {
+            "filenamePattern": "*.kml"
+          },
+          {
+            "filenamePattern": "*.gml"
+          },
+          {
+            "filenamePattern": "*.gpx"
+          },
+          {
+            "filenamePattern": "*.dxf"
+          },
+          {
+            "filenamePattern": "*.dgn"
+          },
+          {
+            "filenamePattern": "*.vrt"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "vsQgis.newProject",
+        "title": "%newProject%",
+        "category": "QGIS",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "vsQgis.openInQgis",
+        "title": "%openInQgis%",
+        "category": "QGIS"
+      },
+      {
+        "command": "vsQgis.selectVersion",
+        "title": "%selectVersion%",
+        "category": "QGIS"
+      },
+      {
+        "command": "vsQgis.chooseQgis",
+        "title": "%chooseQgis%",
+        "category": "QGIS"
+      },
+      {
+        "command": "vsQgis.restart",
+        "title": "%restart%",
+        "category": "QGIS"
+      },
+      {
+        "command": "vsQgis.showLog",
+        "title": "%showLog%",
+        "category": "QGIS"
+      },
+      {
+        "command": "vsQgis.openData",
+        "title": "%openData%",
+        "category": "QGIS"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "vsQgis.newProject",
+          "when": "explorerResourceIsFolder",
+          "group": "2_workspace@9"
+        },
+        {
+          "command": "vsQgis.openInQgis",
+          "when": "resourceExtname =~ /^\\.qg[sz]$/",
+          "group": "navigation@9"
+        },
+        {
+          "command": "vsQgis.openData",
+          "when": "resourceExtname =~ /^\\.(geojson|kml|gml|gpx|dxf|dgn|vrt)$/i",
+          "group": "navigation@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vsQgis.openInQgis",
+          "when": "activeCustomEditorId == vsQgis.project"
+        },
+        {
+          "command": "vsQgis.openData",
+          "when": "false"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "vsQgis.newProject"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "QGIS",
+      "properties": {
+        "vsQgis.language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "vi"
+          ],
+          "enumItemLabels": [
+            "English",
+            "Tiếng Việt"
+          ],
+          "default": "en",
+          "scope": "window",
+          "description": "%language%"
+        },
+        "vsQgis.qgisPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%qgisPath%"
+        },
+        "vsQgis.renderThreads": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 32,
+          "scope": "machine",
+          "description": "%renderThreads%"
+        },
+        "vsQgis.renderCacheMB": {
+          "type": "integer",
+          "default": 128,
+          "minimum": 1,
+          "maximum": 2048,
+          "scope": "machine",
+          "description": "%renderCacheMB%"
+        },
+        "vsQgis.engine": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "qgis",
+            "light"
+          ],
+          "enumDescriptions": [
+            "%engine.auto%",
+            "%engine.qgis%",
+            "%engine.light%"
+          ],
+          "default": "auto",
+          "scope": "machine",
+          "description": "%engine%"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "qgis-project",
+        "aliases": [
+          "QGIS Project"
+        ],
+        "extensions": [
+          ".qgz",
+          ".qgs"
+        ],
+        "icon": {
+          "light": "./media/file.svg",
+          "dark": "./media/file.svg"
+        }
+      },
+      {
+        "id": "geopackage",
+        "aliases": [
+          "GeoPackage"
+        ],
+        "extensions": [
+          ".gpkg"
+        ],
+        "icon": {
+          "light": "./media/gpkg.svg",
+          "dark": "./media/gpkg.svg"
+        }
+      },
+      {
+        "id": "gis-vector",
+        "aliases": [
+          "GIS vector data"
+        ],
+        "extensions": [
+          ".shp",
+          ".fgb",
+          ".tab",
+          ".mif",
+          ".dxf",
+          ".dgn"
+        ],
+        "icon": {
+          "light": "./media/vector.svg",
+          "dark": "./media/vector.svg"
+        }
+      },
+      {
+        "id": "gis-raster",
+        "aliases": [
+          "GIS raster data"
+        ],
+        "extensions": [
+          ".tif",
+          ".tiff",
+          ".ecw",
+          ".jp2"
+        ],
+        "icon": {
+          "light": "./media/raster.svg",
+          "dark": "./media/raster.svg"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.editorAssociations": {
+        "*.qgz": "vsQgis.project",
+        "*.qgs": "vsQgis.project",
+        "*.shp": "vsQgis.data",
+        "*.gpkg": "vsQgis.data",
+        "*.fgb": "vsQgis.data",
+        "*.tab": "vsQgis.data",
+        "*.mif": "vsQgis.data",
+        "*.tif": "vsQgis.data",
+        "*.tiff": "vsQgis.data",
+        "*.ecw": "vsQgis.data",
+        "*.jp2": "vsQgis.data"
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/engine.test.js test/locate.test.js test/light.test.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies",
+    "test:light": "node --test test/light.test.js test/locate.test.js"
+  },
+  "icon": "media/icon.png"
+}

@@ -1,0 +1,7 @@
+test/**
+.vscode/**
+*.vsix
+**/__pycache__/**
+.gitignore
+.gitattributes
+README.vi.md
